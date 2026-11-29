@@ -99,7 +99,7 @@ if uploaded is not None:
 
     st.write("Rows and columns:", data.shape)
     st.write("Empty boxes in each column:")
-    st.write(data.isna().sum())
+    st.write(data.isna().sum().rename("Empty boxes"))
 
     protected = st.multiselect("Columns that must never be dropped", list(data.columns))
 
