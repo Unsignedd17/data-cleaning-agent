@@ -20,7 +20,11 @@ def ask_ai(question):
         except Exception as error:
             last_error = str(error)
             time.sleep(20)
-    return None, last_error
+    return client.models.generate_content(
+                model=MODEL,
+                contents=question,
+                config={"temperature": 0},
+            ).text, ""
 
 
 def clean_data(data, protected):
@@ -29,6 +33,7 @@ def clean_data(data, protected):
     summary = (
         "Column types:\n" + data.dtypes.to_string() + "\n\n"
         "Empty boxes in each column:\n" + data.isna().sum().to_string() + "\n\n"
+        "Percent empty in each column:\n" + (data.isna().mean() * 100).round().to_string() + "\n\n"
         "First 5 rows:\n" + data.head().to_string()
     )
 
@@ -37,6 +42,7 @@ def clean_data(data, protected):
         "For every column that has empty boxes, choose ONE action from this list only: "
         "fill_median, fill_mode, fill_unknown, drop_column. "
         "Never choose drop_column for these protected columns: " + ", ".join(protected) + ". "
+        "Rule: if a column is more than 50 percent empty and is not protected, choose drop_column. "
         "Reply with only a JSON object, with the column name as key and the action as value. "
         'Example: {"Age": "fill_median"}\n\n' + summary
     )
