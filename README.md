@@ -31,7 +31,14 @@ Python, pandas, Streamlit, Google Gemini API, python-dotenv, Git
 
 ## Screenshot
 
-![App screenshot](screenshots/app.png)
+Upload page:
+
+![Upload page](screenshots/upload.png)
+
+The AI's plan and the report:
+
+![Result](screenshots/result.png)
+
 
 ## How to run it
 
