@@ -44,14 +44,14 @@ The agent does not blindly trust the AI:
 
 ```
 data-cleaning-agent/
-├── app.py              # Streamlit page, AI question, retries, error box
-├── cleaner.py          # Safety rules and the cleaning itself (no AI, no web page)
-├── test_cleaner.py     # Tests for the safety rules
-├── titanic.csv         # Sample dataset
-├── requirements.txt    # Tools needed to run the project
-├── screenshots/        # Pictures used in this README
-├── .gitignore          # Keeps the API key and cache folders out of GitHub
-└── README.md
+    app.py              (Streamlit page, question, retries)
+    cleaner.py          (safety rules and the cleaning)
+    test_cleaner.py     (tests for the safety rules)
+    titanic.csv         (sample dataset)
+    requirements.txt    (tools needed to run the project)
+    screenshots/        (pictures used in this README)
+    .gitignore          (keeps the API key out of GitHub)
+    README.md
 ```
 
 `cleaner.py` is separate from `app.py` on purpose, so the safety rules can be tested without calling the AI or opening the web page.

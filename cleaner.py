@@ -1,5 +1,4 @@
 import pandas as pd
-
 def apply_plan(data, plan, protected):
     data = data.copy()
     report = []
