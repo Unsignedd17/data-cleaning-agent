@@ -5,6 +5,7 @@ import streamlit as st
 import pandas as pd
 from dotenv import load_dotenv
 from google import genai
+from cleaner import apply_plan
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -56,42 +57,7 @@ def clean_data(data, protected):
     except Exception:
         return None, None, None, "The AI answered, but not in the format we asked for. It said: " + text[:300]
 
-    report = []
-
-    for column, action in plan.items():
-        if column not in data.columns:
-            continue
-
-        is_number = pd.api.types.is_numeric_dtype(data[column])
-        empty_percent = round(data[column].isna().mean() * 100)
-
-        if action == "fill_median":
-            if is_number:
-                data[column] = data[column].fillna(data[column].median())
-                report.append(column + ": filled with the median, because " + str(empty_percent) + "% was empty.")
-            else:
-                report.append(column + ": REFUSED fill_median, because this column is not numbers.")
-        elif action == "fill_mode":
-            data[column] = data[column].fillna(data[column].mode()[0])
-            report.append(column + ": filled with the most common value.")
-        elif action == "fill_unknown":
-            data[column] = data[column].fillna("Unknown")
-            report.append(column + ": filled with the word Unknown.")
-        elif action == "drop_column":
-            if column in protected:
-                if is_number:
-                    data[column] = data[column].fillna(data[column].median())
-                    report.append(column + ": PROTECTED, so not dropped. Filled with the median instead. Please check by hand.")
-                else:
-                    data[column] = data[column].fillna("Unknown")
-                    report.append(column + ": PROTECTED, so not dropped. Filled with Unknown instead. Please check by hand.")
-            elif empty_percent > 50:
-                data = data.drop(columns=[column])
-                report.append(column + ": dropped, because " + str(empty_percent) + "% was empty.")
-            else:
-                report.append(column + ": REFUSED drop_column, because only " + str(empty_percent) + "% was empty.")
-        else:
-            report.append(column + ": skipped unknown action " + str(action))
+    data, report = apply_plan(data, plan, protected)
 
     return data, plan, report, ""
 
