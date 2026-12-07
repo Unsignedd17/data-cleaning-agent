@@ -20,6 +20,15 @@ def test_median_fills_number_column():
 def test_mode_fills_with_most_common():
     cleaned, report = apply_plan(make_data(), {"Port": "fill_mode"}, [])
     assert cleaned["Port"].iloc[3] == "S"
+    assert len(report) == 1
+
+
+def test_mode_refused_on_completely_empty_column():
+    data = make_data()
+    data["Empty"] = None
+    cleaned, report = apply_plan(data, {"Empty": "fill_mode"}, [])
+    assert "REFUSED" in report[0]
+    assert len(report) == 1
 
 
 def test_median_refused_on_text_column():

@@ -1,4 +1,6 @@
 import pandas as pd
+
+
 def apply_plan(data, plan, protected):
     data = data.copy()
     report = []
@@ -17,8 +19,12 @@ def apply_plan(data, plan, protected):
             else:
                 report.append(column + ": REFUSED fill_median, because this column is not numbers.")
         elif action == "fill_mode":
-            data[column] = data[column].fillna(data[column].mode()[0])
-            report.append(column + ": filled with the most common value.")
+            modes = data[column].mode()
+            if len(modes) > 0:
+                data[column] = data[column].fillna(modes[0])
+                report.append(column + ": filled with the most common value.")
+            else:
+                report.append(column + ": REFUSED fill_mode, because the column is completely empty.")
         elif action == "fill_unknown":
             data[column] = data[column].fillna("Unknown")
             report.append(column + ": filled with the word Unknown.")

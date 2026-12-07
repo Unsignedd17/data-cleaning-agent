@@ -31,6 +31,7 @@ The agent does not blindly trust the AI:
 
 - The AI can only choose from a fixed menu of actions. It never writes or runs its own code.
 - Median fill is allowed only on number columns.
+- Most-common-value fill is refused on a completely empty column.
 - A column is dropped only if more than 50% of it is empty.
 - Protected columns are never dropped. They are filled instead and flagged for a manual check.
 - A column name that the AI invents is ignored.
@@ -63,16 +64,21 @@ Python, pandas, Streamlit, Google Gemini API, python-dotenv, pytest, Git
 ## How to run it
 
 1. Install the tools:
+
 ```
    pip install -r requirements.txt
 ```
+
 2. Get a free API key from Google AI Studio.
 3. Create a file named `.env` in the project folder with this one line, with no spaces and no quotes:
+
 ```
    GEMINI_API_KEY=your-key-here
 ```
+
 4. In `app.py`, set the `MODEL` line to a Gemini model name that is available to your key.
 5. Start the app:
+
 ```
    streamlit run app.py
 ```
@@ -88,7 +94,7 @@ python -m pytest
 The tests use a tiny made-up table and made-up plans, so they run in about a second and never call the AI. They check that:
 
 - the median fills only number columns
-- the most common value fills correctly
+- the most common value fills correctly, and is refused on a completely empty column
 - a column is dropped only when more than 50% is empty
 - a protected column is never dropped
 - a column invented by the AI is ignored
